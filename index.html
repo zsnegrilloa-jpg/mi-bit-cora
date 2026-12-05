@@ -1,1 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KawsayBand — Wearable Híbrido de Salud y Seguridad | Personas y Mascotas</title>
+  <meta name="description" content="Pulsera inteligente y collar híbrido con GPS de alta precisión, botón SOS alado, sensor biométrico y de movimiento, identificación QR/NFC Chakana y app móvil en tiempo real." />
 
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--2" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       NAVIGATION
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand" aria-label="KawsayBand Inicio">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6v3h3v3h3v6h-3v3h-3v3H9v-3H6v-3H3V9h3V6h3V3z"/>
+            <circle cx="12" cy="12" r="2.2" fill="#a78bfa" stroke="none"/>
+          </svg>
+        </span>
+        <span>
+          KawsayBand
+          <span class="brand-tag">HYBRID CARE WEARABLE</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#diseno">Diseño Oficial</a></li>
+          <li><a href="#usos">Pulsera &amp; Collar</a></li>
+          <li><a href="#funcionalidades">Funcionalidades</a></li>
+          <li><a href="#dashboard">Dashboard Vivo</a></li>
+          <li><a href="#app-qr">App &amp; QR/NFC</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="openQrModalBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h3M20 14v3"/></svg>
+          Simular QR/NFC
+        </button>
+        <a href="#dashboard" class="btn btn-primary btn-sm">Probar Dashboard</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ===================================================================
+         HERO SECTION
+         =================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Diseño Tecnológico Oficial · Pulsera &amp; Collar Híbrido
+          </div>
+          <h1 class="hero-title">
+            Protección inteligente en <span class="text-gradient">cada latido y cada paso.</span>
+          </h1>
+          <p class="hero-desc">
+            Adiós a las pulseras tradicionales: presentamos un wearable compacto de banda ajustable oscura, pantalla OLED integrada y módulos metálicos personalizables (Chakana QR/NFC + Botón SOS alado), diseñado para cuidar a personas vulnerables y mascotas en tiempo real.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#dashboard" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Explorar Dashboard Interactivo
+            </a>
+            <a href="#diseno" class="btn btn-secondary">
+              Ver Anatomía del Diseño
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>GPS + LTE-M</strong>
+              <span>Ubicación y zonas seguras 24/7</span>
+            </div>
+            <div class="metric-item">
+              <strong>&lt; 1.8 s SOS</strong>
+              <span>Alerta táctil con audio y GPS</span>
+            </div>
+            <div class="metric-item">
+              <strong>QR + NFC</strong>
+              <span>Ficha médica sin batería</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-stage">
+            <div class="hero-stage-img-wrap">
+              <img
+                id="heroMainImage"
+                src="file:///C:/Users/usuariolab.UP/.gemini/antigravity/brain/45276d70-66de-4ed8-a3a0-20fb3cdc887f/.user_uploaded/media_1796507132645_ede1fc38.jpg"
+                alt="Prototipo oficial de KawsayBand: banda azul marino oscura con tejido geométrico, pantalla OLED con ritmo cardíaco y GPS, módulo Chakana QR y botón SOS alado"
+                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='images/reference-prototype.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+              />
+              <svg viewBox="0 0 640 480" style="display:none; width:100%; height:100%; background:#060d20;" xmlns="http://www.w3.org/2000/svg" aria-label="Representación oficial de KawsayBand">
+                <defs>
+                  <linearGradient id="fbNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0b1633"/></linearGradient>
+                  <linearGradient id="fbSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+                </defs>
+                <rect width="640" height="480" fill="#060d20"/>
+                <ellipse cx="320" cy="230" rx="200" ry="86" fill="none" stroke="#0c1833" stroke-width="54"/>
+                <rect x="250" y="124" width="140" height="50" rx="14" fill="#09132c" stroke="#475569" stroke-width="2"/>
+                <rect x="262" y="132" width="116" height="34" rx="7" fill="#02040a"/>
+                <text x="270" y="145" fill="#34d399" font-family="monospace" font-size="9">▂▄▆ GPS 🔋</text>
+                <text x="272" y="159" fill="#fb7185" font-size="12">♥</text>
+                <text x="285" y="159" fill="#fff" font-family="monospace" font-size="12" font-weight="bold">120</text>
+                <text x="338" y="159" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">ID</text>
+                <path d="M120 230 C120 315, 520 315, 520 230 L520 274 C520 359, 120 359, 120 274 Z" fill="url(#fbNavy)" stroke="#334155" stroke-width="1.5"/>
+                <g transform="translate(215, 250)"><path d="M16 0 H48 V12 H60 V44 H48 V56 H16 V44 H4 V12 H16 Z" fill="url(#fbSilver)"/><rect x="21" y="16" width="22" height="22" fill="#0f172a"/></g>
+                <g transform="translate(345, 254)"><path d="M40 24 C20 6, 4 10, 0 20 C12 24, 22 28, 30 32 L40 48 L50 32 C58 28, 68 24, 80 20 C76 10, 60 6, 40 24 Z" fill="url(#fbSilver)"/><circle cx="40" cy="27" r="13" fill="#d4a373"/><text x="40" y="30" text-anchor="middle" fill="#1e1b18" font-size="8.5" font-weight="bold">SOS</text></g>
+              </svg>
+              <div class="hero-floating-badge">
+                <span class="status-dot"></span>
+                Telemetría Activa · IP68
+              </div>
+              <div class="hero-floating-oled" title="Pantalla OLED sincronizada con el dashboard">
+                <div class="oled-mini-screen">
+                  <div class="oled-top">
+                    <span>▂▄▆█ WiFi</span>
+                    <span>GPS 🔋94%</span>
+                  </div>
+                  <div class="oled-main">
+                    <span class="oled-hr"><i>♥</i> <span id="heroOledHr">78</span></span>
+                    <span class="oled-id">ID</span>
+                  </div>
+                  <div class="oled-sub" id="heroOledId">ID 0048291042</div>
+                </div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary); max-width: 140px; line-height: 1.35;">
+                  <strong style="color: var(--lavender-200); display:block;">OLED Integrado</strong>
+                  Lectura rápida de pulso, señal, GPS e ID.
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-stage-footer">
+              <div class="hero-stage-caption">
+                <strong>Diseño Oficial Verificado:</strong> Banda oscura ajustable + Pantalla OLED + Accesorios metálicos intercambiables.
+              </div>
+              <button class="btn btn-ghost btn-sm" id="heroPulseTestBtn" type="button">
+                Simular Pulso en OLED
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         OFFICIAL HARDWARE ANATOMY (HOTSPOTS FAITHFUL TO REFERENCE)
+         =================================================================== -->
+    <section class="section" id="diseno">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Arquitectura del Hardware
+          </div>
+          <h2 class="section-title">
+            Fiel a nuestro prototipo: <span class="text-gradient">compacto, ergonómico y modular.</span>
+          </h2>
+          <p class="section-subtitle">
+            Haz clic en los puntos numerados sobre la imagen oficial del producto o usa las pestañas para inspeccionar cada componente tecnológico e identidad visual.
+          </p>
+        </div>
+
+        <div class="anatomy-grid">
+          <div class="anatomy-canvas reveal">
+            <img
+              src="file:///C:/Users/usuariolab.UP/.gemini/antigravity/brain/45276d70-66de-4ed8-a3a0-20fb3cdc887f/.user_uploaded/media_1796507132645_ede1fc38.jpg"
+              alt="Anatomía interactiva del wearable KawsayBand"
+              onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='images/reference-prototype.jpg';}"
+            />
+            <div class="anatomy-overlay"></div>
+
+            <!-- Interactive Hotspots aligned with the reference photo -->
+            <button class="hotspot-pin active" data-part="oled" style="top: 32%; left: 53%;" type="button" aria-label="Pantalla OLED Integrada">1</button>
+            <button class="hotspot-pin" data-part="qr" style="top: 56%; left: 41.5%;" type="button" aria-label="Módulo de Identificación QR y NFC">2</button>
+            <button class="hotspot-pin" data-part="sos" style="top: 56%; left: 60.5%;" type="button" aria-label="Botón de Pánico SOS Alado">3</button>
+            <button class="hotspot-pin" data-part="band" style="top: 48%; left: 28%;" type="button" aria-label="Banda Oscura Ajustable">4</button>
+            <button class="hotspot-pin" data-part="sensors" style="top: 39%; left: 64%;" type="button" aria-label="Sensores Biométricos y Movimiento">5</button>
+          </div>
+
+          <div class="anatomy-panel reveal">
+            <div class="anatomy-tabs" id="anatomyTabs">
+              <button class="anatomy-tab active" data-part="oled" type="button">1. Pantalla OLED</button>
+              <button class="anatomy-tab" data-part="qr" type="button">2. Módulo QR/NFC</button>
+              <button class="anatomy-tab" data-part="sos" type="button">3. Botón SOS</button>
+              <button class="anatomy-tab" data-part="band" type="button">4. Banda Oscura</button>
+              <button class="anatomy-tab" data-part="sensors" type="button">5. Sensores</button>
+            </div>
+
+            <div id="anatomyContent">
+              <h3 class="anatomy-detail-title" id="anatomyTitle">Pantalla OLED Compacta Integrada</h3>
+              <p class="anatomy-detail-desc" id="anatomyDesc">
+                Encapsulada al ras de la banda azul marino oscura para evitar golpes o enganches. Muestra en un vistazo señal celular, Wi-Fi, bloqueo GPS, batería, ritmo cardíaco en tiempo real y el código de identificación único.
+              </p>
+              <ul class="anatomy-specs" id="anatomySpecs">
+                <li><span class="spec-dot"></span>Cristal templado anti-rayaduras con alto contraste bajo sol</li>
+                <li><span class="spec-dot"></span>Consumo ultra bajo con activación por giro o toque</li>
+                <li><span class="spec-dot"></span>Indicador visual directo de ID de paciente o mascota</li>
+              </ul>
+              <button class="btn btn-secondary btn-sm" id="anatomyActionBtn" type="button">
+                Ver en el Dashboard en Vivo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DUAL USE CASES: WRISTBAND VS PET COLLAR + MODULAR ACCESSORIES
+         =================================================================== -->
+    <section class="section" id="usos">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Un Núcleo · Dos Adaptaciones
+          </div>
+          <h2 class="section-title">
+            Versatilidad híbrida: <span class="text-gradient">Pulsera humana o Collar para mascotas.</span>
+          </h2>
+          <p class="section-subtitle">
+            El mismo módulo electrónico compacto, placa Chakana QR/NFC y botón SOS se acoplan tanto en una pulsera ergonómica para personas vulnerables como en un collar reforzado para perros y gatos.
+          </p>
+
+          <div style="margin-top: 1.75rem;">
+            <div class="mode-switch-bar" role="tablist" aria-label="Selector de modo de uso">
+              <button class="mode-btn active" data-mode="all" type="button">Vista Comparativa</button>
+              <button class="mode-btn" data-mode="wrist" type="button">Modo Pulsera (Personas)</button>
+              <button class="mode-btn" data-mode="collar" type="button">Modo Collar (Mascotas)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modes-showcase">
+          <!-- Mode 1: Wristband for Vulnerable People -->
+          <article class="mode-card highlighted reveal" id="cardModeWrist">
+            <div class="mode-card-media">
+              <!-- High-precision realistic SVG render faithful to reference band -->
+              <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modo Pulsera Inteligente para Personas Vulnerables">
+                <defs>
+                  <linearGradient id="bgWrist" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#08122b"/>
+                    <stop offset="100%" stop-color="#030714"/>
+                  </linearGradient>
+                  <linearGradient id="siliconeNavy" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d3566"/>
+                    <stop offset="50%" stop-color="#13244a"/>
+                    <stop offset="100%" stop-color="#0c1833"/>
+                  </linearGradient>
+                  <linearGradient id="silverMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f1f5f9"/>
+                    <stop offset="50%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                  </linearGradient>
+                  <radialGradient id="lavGlow" cx="50%" cy="45%" r="50%">
+                    <stop offset="0%" stop-color="rgba(167,139,250,0.35)"/>
+                    <stop offset="100%" stop-color="rgba(167,139,250,0)"/>
+                  </radialGradient>
+                </defs>
+                <rect width="640" height="400" fill="url(#bgWrist)"/>
+                <circle cx="320" cy="195" r="190" fill="url(#lavGlow)"/>
+                <!-- Subtle grid -->
+                <path d="M0 320 Q320 270 640 320" stroke="rgba(196,181,253,0.14)" fill="none" stroke-width="1.5"/>
+
+                <!-- Wristband Back Arc -->
+                <ellipse cx="320" cy="185" rx="185" ry="72" fill="none" stroke="#0d1a38" stroke-width="48"/>
+                <!-- OLED Housing on back/top -->
+                <rect x="255" y="92" width="130" height="46" rx="14" fill="#09132c" stroke="#3b5998" stroke-width="2"/>
+                <rect x="266" y="100" width="108" height="30" rx="7" fill="#02050c" stroke="rgba(167,139,250,0.4)" stroke-width="1"/>
+                <!-- OLED UI -->
+                <text x="274" y="111" fill="#34d399" font-family="monospace" font-size="8" font-weight="bold">▂▄▆ GPS 96%</text>
+                <text x="274" y="124" fill="#fb7185" font-family="sans-serif" font-size="11" font-weight="bold">♥</text>
+                <text x="286" y="124" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold">76</text>
+                <text x="330" y="124" fill="#38bdf8" font-family="monospace" font-size="10" font-weight="bold">ID</text>
+
+                <!-- Wristband Front Strap -->
+                <path d="M135 185 C135 258, 505 258, 505 185 L505 225 C505 298, 135 298, 135 225 Z" fill="url(#siliconeNavy)" stroke="#274685" stroke-width="1.5"/>
+                <!-- Geometric Andean weave trim -->
+                <path d="M150 202 C220 248, 420 248, 490 202" fill="none" stroke="rgba(196,181,253,0.38)" stroke-width="2" stroke-dasharray="6 4"/>
+                <path d="M150 232 C220 278, 420 278, 490 232" fill="none" stroke="rgba(196,181,253,0.38)" stroke-width="2" stroke-dasharray="6 4"/>
+
+                <!-- Chakana QR/NFC Silver Module -->
+                <g transform="translate(215, 200)">
+                  <path d="M16 0 H48 V12 H60 V44 H48 V56 H16 V44 H4 V12 H16 Z" fill="url(#silverMetal)" stroke="#64748b" stroke-width="1.5"/>
+                  <!-- QR pattern -->
+                  <rect x="21" y="16" width="22" height="22" fill="#0f172a" rx="2"/>
+                  <rect x="23" y="18" width="6" height="6" fill="#f8fafc"/>
+                  <rect x="35" y="18" width="6" height="6" fill="#f8fafc"/>
+                  <rect x="23" y="30" width="6" height="6" fill="#f8fafc"/>
+                  <rect x="31" y="26" width="4" height="4" fill="#a78bfa"/>
+                  <rect x="36" y="31" width="5" height="5" fill="#f8fafc"/>
+                </g>
+
+                <!-- Winged SOS Metallic Module -->
+                <g transform="translate(345, 204)">
+                  <path d="M40 24 C20 6, 4 10, 0 20 C12 24, 22 28, 30 32 L40 48 L50 32 C58 28, 68 24, 80 20 C76 10, 60 6, 40 24 Z" fill="url(#silverMetal)" stroke="#64748b" stroke-width="1.3"/>
+                  <circle cx="40" cy="27" r="13" fill="#d4a373" stroke="#78350f" stroke-width="1.4"/>
+                  <text x="40" y="30" text-anchor="middle" fill="#1e1b18" font-family="sans-serif" font-size="8.5" font-weight="800">SOS</text>
+                </g>
+
+                <!-- Floating Telemetry Callout -->
+                <rect x="34" y="34" width="168" height="54" rx="12" fill="rgba(7,14,34,0.86)" stroke="rgba(167,139,250,0.4)"/>
+                <text x="48" y="56" fill="#c4b5fd" font-family="monospace" font-size="10">MODO PULSERA</text>
+                <text x="48" y="74" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="600">Adulto Mayor / Paciente</text>
+              </svg>
+              <span class="mode-pill">Uso Humano · Ergonomía Ligera (32g)</span>
+            </div>
+            <div class="mode-card-body">
+              <h3>Modo Pulsera Inteligente</h3>
+              <p>
+                Pensada para adultos mayores, personas con Alzheimer, epilepsia o condiciones crónicas. Su banda hipoalergénica oscura es suave al tacto, discreta y evita estigmas médicos gracias a su estética moderna con accesorios personalizables.
+              </p>
+              <div class="mode-tags">
+                <span class="mode-tag">Detección de caídas</span>
+                <span class="mode-tag">Pulso &amp; SpO₂ continuo</span>
+                <span class="mode-tag">Botón SOS inmediato</span>
+                <span class="mode-tag">Ficha médica QR/NFC</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mode 2: Pet Collar -->
+          <article class="mode-card reveal" id="cardModeCollar">
+            <div class="mode-card-media">
+              <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modo Collar Inteligente para Mascotas">
+                <defs>
+                  <linearGradient id="bgCollar" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0b1838"/>
+                    <stop offset="100%" stop-color="#040815"/>
+                  </linearGradient>
+                  <linearGradient id="siliconeNavyCollar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d3566"/>
+                    <stop offset="50%" stop-color="#13244a"/>
+                    <stop offset="100%" stop-color="#0c1833"/>
+                  </linearGradient>
+                  <linearGradient id="silverMetalCollar" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f1f5f9"/>
+                    <stop offset="50%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                  </linearGradient>
+                  <radialGradient id="cyanGlow" cx="50%" cy="48%" r="50%">
+                    <stop offset="0%" stop-color="rgba(56,189,248,0.28)"/>
+                    <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+                  </radialGradient>
+                </defs>
+                <rect width="640" height="400" fill="url(#bgCollar)"/>
+                <circle cx="320" cy="195" r="190" fill="url(#cyanGlow)"/>
+
+                <!-- Pet Collar Strap (wider reinforced dark navy strap + buckle + D-ring) -->
+                <ellipse cx="320" cy="182" rx="198" ry="82" fill="none" stroke="#0c1833" stroke-width="54"/>
+                <!-- Metallic D-ring on left -->
+                <path d="M122 156 C96 156, 96 208, 122 208" fill="none" stroke="url(#silverMetalCollar)" stroke-width="8" stroke-linecap="round"/>
+
+                <!-- OLED Core Snap-in Housing -->
+                <rect x="255" y="80" width="130" height="46" rx="14" fill="#09132c" stroke="#a78bfa" stroke-width="2"/>
+                <rect x="266" y="88" width="108" height="30" rx="7" fill="#02050c"/>
+                <text x="274" y="99" fill="#38bdf8" font-family="monospace" font-size="8" font-weight="bold">GPS ACTIVE · 91%</text>
+                <text x="274" y="112" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold">PET · 94 BPM</text>
+
+                <!-- Collar Front Band -->
+                <path d="M122 182 C122 268, 518 268, 518 182 L518 228 C518 314, 122 314, 122 228 Z" fill="url(#siliconeNavyCollar)" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.5"/>
+                <path d="M142 204 C220 256, 420 256, 498 204" fill="none" stroke="rgba(196,181,253,0.4)" stroke-width="2.2" stroke-dasharray="7 4"/>
+
+                <!-- Chakana QR/NFC Pet Tag -->
+                <g transform="translate(222, 206)">
+                  <path d="M16 0 H48 V12 H60 V44 H48 V56 H16 V44 H4 V12 H16 Z" fill="url(#silverMetalCollar)" stroke="#64748b" stroke-width="1.5"/>
+                  <rect x="21" y="16" width="22" height="22" fill="#0f172a" rx="2"/>
+                  <rect x="23" y="18" width="6" height="6" fill="#f8fafc"/>
+                  <rect x="35" y="18" width="6" height="6" fill="#f8fafc"/>
+                  <rect x="23" y="30" width="6" height="6" fill="#f8fafc"/>
+                  <circle cx="35" cy="33" r="3.5" fill="#38bdf8"/>
+                </g>
+
+                <!-- Winged SOS / Finder Beep Module -->
+                <g transform="translate(344, 210)">
+                  <path d="M40 24 C20 6, 4 10, 0 20 C12 24, 22 28, 30 32 L40 48 L50 32 C58 28, 68 24, 80 20 C76 10, 60 6, 40 24 Z" fill="url(#silverMetalCollar)" stroke="#64748b" stroke-width="1.3"/>
+                  <circle cx="40" cy="27" r="13" fill="#d4a373" stroke="#78350f" stroke-width="1.4"/>
+                  <text x="40" y="30" text-anchor="middle" fill="#1e1b18" font-family="sans-serif" font-size="8.5" font-weight="800">SOS</text>
+                </g>
+
+                <!-- Floating Telemetry Callout -->
+                <rect x="34" y="34" width="176" height="54" rx="12" fill="rgba(7,14,34,0.86)" stroke="rgba(56,189,248,0.45)"/>
+                <text x="48" y="56" fill="#38bdf8" font-family="monospace" font-size="10">MODO COLLAR</text>
+                <text x="48" y="74" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="600">Perros &amp; Gatos · IP68</text>
+              </svg>
+              <span class="mode-pill">Uso Mascotas · Correa Reforzada + Anilla D</span>
+            </div>
+            <div class="mode-card-body">
+              <h3>Modo Collar para Mascotas</h3>
+              <p>
+                El núcleo inteligente encaja en un collar ajustable de silicona balística resistente al agua, barro e impactos. Si tu mascota sale de la zona segura o alguien la encuentra, puede escanear la placa Chakana QR/NFC para contactarte al instante.
+              </p>
+              <div class="mode-tags">
+                <span class="mode-tag">Geocerca anti-extravío</span>
+                <span class="mode-tag">Actividad y descanso</span>
+                <span class="mode-tag">Luz &amp; sonido localizador</span>
+                <span class="mode-tag">Placa QR/NFC veterinaria</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Modular Exchangeable Accessories Strip -->
+        <div class="modular-banner reveal">
+          <div class="modular-banner-img">
+            <img
+              src="file:///C:/Users/usuariolab.UP/.gemini/antigravity/brain/45276d70-66de-4ed8-a3a0-20fb3cdc887f/.user_uploaded/media_1796507132645_ede1fc38.jpg"
+              alt="Sistema modular con accesorios intercambiables: núcleo OLED, módulo Chakana QR y botón SOS alado"
+              onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='images/reference-prototype.jpg';}"
+            />
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom: 0.75rem;">Accesorios Personalizables Snap-Fit</div>
+            <h3 style="font-size: 1.55rem; margin-bottom: 0.65rem;">Personaliza sin perder el estilo tecnológico</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+              Cada accesorio se acopla mediante riel de seguridad sobre la banda azul oscuro con textura geométrica andina, combinando identidad cultural con ingeniería médica.
+            </p>
+            <div class="modular-grid-mini">
+              <div class="modular-chip">
+                <strong>Placa Chakana QR / NFC</strong>
+                <span>Acero quirúrgico grabado láser con ficha médica instantánea.</span>
+              </div>
+              <div class="modular-chip">
+                <strong>Emblema Alado SOS</strong>
+                <span>Botón físico en relieve bronce con protección anti-pulsación accidental.</span>
+              </div>
+              <div class="modular-chip">
+                <strong>Núcleo OLED Extraíble</strong>
+                <span>Cambia entre pulsera S/M/L y collar en menos de 10 segundos.</span>
+              </div>
+              <div class="modular-chip">
+                <strong>Bandas Intercambiables</strong>
+                <span>Azul abisal, negro obsidiana y ediciones con tejido lavanda.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURE EXPLORER SECTION
+         =================================================================== -->
+    <section class="section" id="funcionalidades">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Explorador de Funcionalidades
+          </div>
+          <h2 class="section-title">
+            Cinco capas de <span class="text-gradient">seguridad inteligente conectada.</span>
+          </h2>
+          <p class="section-subtitle">
+            Selecciona cada módulo tecnológico para explorar cómo protege en emergencias médicas, desorientación o extravío.
+          </p>
+        </div>
+
+        <div class="explorer-layout">
+          <div class="explorer-nav reveal" id="explorerNav">
+            <button class="explorer-item active" data-feature="gps" type="button">
+              <div class="explorer-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4>GPS Multi-Constelación &amp; Zonas Seguras</h4>
+                <p>Rastreo exterior/interior con geocercas configurables.</p>
+              </div>
+            </button>
+
+            <button class="explorer-item" data-feature="sos" type="button">
+              <div class="explorer-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div>
+                <h4>Botón SOS Táctil Alado</h4>
+                <p>Llamada de auxilio silenciosa o sonora en 1.8 segundos.</p>
+              </div>
+            </button>
+
+            <button class="explorer-item" data-feature="motion" type="button">
+              <div class="explorer-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <h4>Sensor de Movimiento &amp; Biometría</h4>
+                <p>Detección de caídas, inactividad y pulso cardíaco continuo.</p>
+              </div>
+            </button>
+
+            <button class="explorer-item" data-feature="qr" type="button">
+              <div class="explorer-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+              </div>
+              <div>
+                <h4>Identificación Dual QR / NFC</h4>
+                <p>Acceso inmediato a ficha médica y contactos sin batería.</p>
+              </div>
+            </button>
+
+            <button class="explorer-item" data-feature="app" type="button">
+              <div class="explorer-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div>
+                <h4>Conexión con App Móvil</h4>
+                <p>Red de cuidadores, historial clínico y alertas push.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="explorer-stage reveal" id="explorerStage">
+            <div class="explorer-stage-header">
+              <span class="explorer-badge" id="expBadge">MÓDULO 01 · GEOLOCALIZACIÓN</span>
+              <a href="#dashboard" class="btn btn-ghost btn-sm">Probar en Dashboard →</a>
+            </div>
+            <h3 id="expTitle">GPS Multi-Constelación + Wi-Fi Positioning</h3>
+            <p class="explorer-stage-desc" id="expDesc">
+              Combina GPS, GLONASS y triangulación Wi-Fi/LTE-M para localizar con precisión tanto en parques abiertos como dentro de edificios o centros comerciales. Configura geocercas inteligentes alrededor del hogar, centro de salud o parque habitual.
+            </p>
+            <div class="explorer-visual-box" id="expVisual">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+                <div>
+                  <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--lavender-300); margin-bottom:0.35rem;">ESTADO DE SEÑAL SIMULADO</div>
+                  <div style="font-size:1.05rem; font-weight:600;">12 satélites enganchados · Precisión ±2.4 metros</div>
+                </div>
+                <span class="dash-badge">GEOCERCA ACTIVA</span>
+              </div>
+            </div>
+            <div class="explorer-metrics" id="expMetrics">
+              <div class="explorer-metric">
+                <strong>±2.4 m</strong>
+                <span>Precisión exterior</span>
+              </div>
+              <div class="explorer-metric">
+                <strong>5 dias</strong>
+                <span>Autonomía modo eco</span>
+              </div>
+              <div class="explorer-metric">
+                <strong>15 s</strong>
+                <span>Refresco en alerta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE DASHBOARD SECTION
+         =================================================================== -->
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Centro de Control en Tiempo Real
+          </div>
+          <h2 class="section-title">
+            Dashboard Interactivo: <span class="text-gradient">Ubicación, Zonas Seguras, Salud y Alertas.</span>
+          </h2>
+          <p class="section-subtitle">
+            Cambia entre el perfil de Persona Vulnerable (Pulsera) y Mascota (Collar), ajusta el radio de la zona segura o dispara eventos simulados para observar cómo reacciona todo el ecosistema en vivo.
+          </p>
+        </div>
+
+        <div class="dashboard-shell reveal">
+          <!-- Top Bar: Profile Switch + Simulation Controls -->
+          <div class="dash-topbar">
+            <div class="dash-profile-switcher" role="group" aria-label="Seleccionar dispositivo">
+              <button class="profile-pill active" data-profile="person" type="button">
+                <span class="status-dot" id="dotPerson"></span>
+                Elena Quispe · Pulsera #01
+              </button>
+              <button class="profile-pill" data-profile="pet" type="button">
+                <span class="status-dot" id="dotPet"></span>
+                Inti (Golden) · Collar #02
+              </button>
+            </div>
+
+            <div class="dash-actions">
+              <button class="btn btn-sos btn-sm" id="simSosBtn" type="button">
+                ⚡ Activar Botón SOS
+              </button>
+              <button class="btn btn-secondary btn-sm" id="simFallBtn" type="button">
+                Simular Caída / Movimiento
+              </button>
+              <button class="btn btn-secondary btn-sm" id="simBreachBtn" type="button">
+                Simular Salida de Zona
+              </button>
+              <button class="btn btn-ghost btn-sm" id="simResetBtn" type="button">
+                Restablecer
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Grid -->
+          <div class="dash-grid">
+            <!-- Left Column: GPS Map & Geofencing -->
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <div class="dash-card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Mapa GPS &amp; Geocercas Seguras
+                </div>
+                <span class="dash-badge" id="geoStatusBadge">DENTRO DE ZONA SEGURA</span>
+              </div>
+
+              <div class="gps-map-viewport" id="gpsMapViewport">
+                <svg class="gps-map-svg" id="gpsMapSvg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(167,139,250,0.08)" stroke-width="1"/>
+                    </pattern>
+                    <radialGradient id="safeZoneGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="rgba(167,139,250,0.18)"/>
+                      <stop offset="80%" stop-color="rgba(52,211,153,0.10)"/>
+                      <stop offset="100%" stop-color="rgba(52,211,153,0.28)"/>
+                    </radialGradient>
+                    <radialGradient id="breachZoneGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="rgba(251,113,133,0.08)"/>
+                      <stop offset="100%" stop-color="rgba(251,113,133,0.32)"/>
+                    </radialGradient>
+                  </defs>
+
+                  <rect width="600" height="360" fill="#050b1c"/>
+                  <rect width="600" height="360" fill="url(#mapGrid)"/>
+
+                  <!-- Stylized City / Park Streets -->
+                  <g stroke="rgba(148,163,184,0.16)" stroke-width="4" fill="none">
+                    <path d="M0 95 L600 125"/>
+                    <path d="M0 245 L600 215"/>
+                    <path d="M130 0 L165 360"/>
+                    <path d="M315 0 L295 360"/>
+                    <path d="M475 0 L495 360"/>
+                  </g>
+                  <!-- Park Block -->
+                  <rect x="330" y="138" width="135" height="75" rx="12" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.22)"/>
+                  <text x="397" y="179" text-anchor="middle" fill="rgba(167,243,208,0.65)" font-family="monospace" font-size="10">PARQUE CENTRAL</text>
+
+                  <!-- Safe Zone Circle -->
+                  <circle id="safeZoneCircle" cx="290" cy="175" r="95" fill="url(#safeZoneGrad)" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4"/>
+                  <text x="290" y="72" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="10" id="safeZoneLabel">ZONA SEGURA: HOGAR</text>
+
+                  <!-- Trail Path -->
+                  <polyline id="gpsTrail" points="260,185 274,178 286,170 295,175" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+
+                  <!-- Secondary Landmarks -->
+                  <g fill="#94a3b8" font-family="monospace" font-size="9">
+                    <circle cx="152" cy="108" r="4" fill="#38bdf8"/>
+                    <text x="162" y="111">CLÍNICA SANNA</text>
+                    <circle cx="486" cy="222" r="4" fill="#c4b5fd"/>
+                    <text x="415" y="242">VETERINARIA</text>
+                  </g>
+
+                  <!-- Live Device Marker -->
+                  <g id="gpsMarker" transform="translate(295, 175)">
+                    <circle id="markerPulse" r="22" fill="rgba(167,139,250,0.28)">
+                      <animate attributeName="r" values="10;28;10" dur="2.2s" repeatCount="indefinite"/>
+                      <animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle r="9" fill="#a78bfa" stroke="#ffffff" stroke-width="2.5" id="markerCore"/>
+                  </g>
+                </svg>
+
+                <div class="map-hud-bottom">
+                  <span id="hudCoords">LAT -12.0942 · LON -77.0365</span>
+                  <span id="hudLocationName">Av. Salaverry · Zona Hogar</span>
+                  <span id="hudLastSync">Sincronizado hace 2 s</span>
+                </div>
+              </div>
+
+              <div class="geofence-controls">
+                <div class="slider-wrap">
+                  <label for="geofenceRadius">
+                    <span>Radio de Zona Segura</span>
+                    <strong id="geofenceValueLabel" style="color:var(--lavender-200);">250 m</strong>
+                  </label>
+                  <input id="geofenceRadius" type="range" min="120" max="420" value="250" step="10" />
+                </div>
+                <button class="btn btn-ghost btn-sm" id="centerDeviceBtn" type="button">
+                  Centrar en Zona
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Health Telemetry + ECG + Alerts -->
+            <div style="display:grid; gap:1.35rem;">
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <div class="dash-card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Información de Salud &amp; Movimiento
+                  </div>
+                  <span class="dash-badge" id="healthStatusBadge">ESTABLE</span>
+                </div>
+
+                <div class="telemetry-grid">
+                  <div class="tele-box">
+                    <div class="tele-label"><span>Ritmo Cardíaco</span><span>PPG</span></div>
+                    <div class="tele-value"><span id="teleHr">76</span> <small>BPM</small></div>
+                  </div>
+                  <div class="tele-box">
+                    <div class="tele-label"><span>Oxigenación</span><span>SpO₂</span></div>
+                    <div class="tele-value"><span id="teleSpo2">98</span> <small>%</small></div>
+                  </div>
+                  <div class="tele-box">
+                    <div class="tele-label"><span>Movimiento</span><span>6-Ejes</span></div>
+                    <div class="tele-value" style="font-size:1.15rem; padding-top:0.25rem;" id="teleMotion">Caminata suave</div>
+                  </div>
+                  <div class="tele-box">
+                    <div class="tele-label"><span>Batería &amp; Señal</span><span>LTE-M</span></div>
+                    <div class="tele-value"><span id="teleBattery">94</span> <small>% · 4G</small></div>
+                  </div>
+                </div>
+
+                <div class="ecg-box">
+                  <div class="ecg-header">
+                    <span>ONDA PPG / RITMO CONTINUO</span>
+                    <span id="ecgTempLabel">TEMP: 36.6 °C</span>
+                  </div>
+                  <canvas id="ecgCanvas" width="460" height="74"></canvas>
+                </div>
+              </div>
+
+              <!-- Live Alerts Feed -->
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <div class="dash-card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    Alertas en Tiempo Real
+                  </div>
+                  <span class="dash-badge warn" id="alertCountBadge">1 ACTIVA</span>
+                </div>
+                <div class="alerts-list" id="alertsList">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MOBILE APP CONNECTION & CHAKANA QR/NFC IDENTITY
+         =================================================================== -->
+    <section class="section" id="app-qr">
+      <div class="container app-sync-grid">
+        <div class="phone-mockup-wrap reveal">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-header">
+                <div>
+                  <div style="font-family:var(--font-mono); font-size:0.65rem; color:var(--lavender-300);">KAWSAY APP · CONECTADA</div>
+                  <div style="font-family:var(--font-display); font-weight:700; font-size:1.05rem;" id="phoneProfileName">Elena Quispe</div>
+                </div>
+                <span class="dash-badge" style="font-size:0.64rem;">BLE + CLOUD</span>
+              </div>
+
+              <div class="phone-card">
+                <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--text-muted); margin-bottom:0.35rem;">
+                  <span>Estado Actual</span>
+                  <span style="color:var(--emerald-ok);" id="phoneSafeText">Zona Segura</span>
+                </div>
+                <div style="display:flex; align-items:baseline; justify-content:space-between;">
+                  <div style="font-family:var(--font-display); font-size:1.4rem; font-weight:700;">
+                    <span id="phoneHr">76</span> <small style="font-size:0.76rem; color:var(--lavender-300);">BPM</small>
+                  </div>
+                  <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan-accent);" id="phoneBattery">🔋 94%</div>
+                </div>
+              </div>
+
+              <div class="phone-card">
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.4rem;">Último Evento Registrado</div>
+                <div style="font-size:0.84rem; font-weight:600; color:#fff;" id="phoneLastAlert">Chequeo biométrico normal</div>
+                <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--lavender-300); margin-top:0.25rem;">Notificación Push enviada a 3 cuidadores</div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
+                <button class="btn btn-primary btn-sm" id="phoneRingBtn" type="button" style="width:100%; font-size:0.76rem;">
+                  🔊 Sonar Pulsera
+                </button>
+                <button class="btn btn-secondary btn-sm" id="phoneCallBtn" type="button" style="width:100%; font-size:0.76rem;">
+                  📞 Llamar Voz
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-card-preview reveal">
+          <div class="eyebrow">Identificación Instantánea + App Móvil</div>
+          <h2 class="section-title" style="font-size: clamp(1.6rem, 2.8vw, 2.25rem);">
+            Placa Chakana <span class="text-gradient">QR / NFC</span> sincronizada con tu celular.
+          </h2>
+          <p class="section-subtitle" style="font-size: 0.98rem;">
+            En una emergencia, cualquier paramédico o transeúnte puede acercar su teléfono (NFC) o escanear el código QR grabado en el módulo metálico Chakana para ver alergias, tipo de sangre, medicación o el contacto del dueño de la mascota — incluso si la batería se agotó.
+          </p>
+
+          <div class="qr-sim-box">
+            <div class="chakana-qr-badge" aria-hidden="true">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="#0b132b">
+                <rect x="6" y="6" width="18" height="18" rx="2"/>
+                <rect x="10" y="10" width="10" height="10" fill="#e2e8f0"/>
+                <rect x="13" y="13" width="4" height="4"/>
+                <rect x="40" y="6" width="18" height="18" rx="2"/>
+                <rect x="44" y="10" width="10" height="10" fill="#e2e8f0"/>
+                <rect x="47" y="13" width="4" height="4"/>
+                <rect x="6" y="40" width="18" height="18" rx="2"/>
+                <rect x="10" y="44" width="10" height="10" fill="#e2e8f0"/>
+                <rect x="13" y="47" width="4" height="4"/>
+                <rect x="28" y="28" width="8" height="8" fill="#6d28d9"/>
+                <rect x="40" y="40" width="8" height="8"/>
+                <rect x="50" y="50" width="8" height="8"/>
+                <rect x="28" y="10" width="6" height="12"/>
+                <rect x="10" y="28" width="12" height="6"/>
+              </svg>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--lavender-300);">ID DE VERIFICACIÓN ACTIVO</div>
+              <div style="font-weight:700; font-size:1.05rem; margin:0.2rem 0;" id="qrCardOwner">Elena Quispe · ID 0048291042</div>
+              <div style="font-size:0.85rem; color:var(--text-secondary);">Incluye protocolo de privacidad: muestra solo datos vitales y oculta la dirección exacta hasta confirmar emergencia.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="openQrModalBtn2" type="button">
+              Abrir Ficha QR / NFC Simulada
+            </button>
+            <a href="#dashboard" class="btn btn-ghost">
+              Ver Telemetría en Vivo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><path d="M9 3h6v3h3v3h3v6h-3v3h-3v3H9v-3H6v-3H3V9h3V6h3V3z"/></svg>
+        </span>
+        <span>
+          KawsayBand
+          <span class="brand-tag">SALUD Y SEGURIDAD HÍBRIDA · PERÚ</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="#diseno">Diseño Oficial</a>
+        <a href="#usos">Pulsera &amp; Collar</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#dashboard">Dashboard Interactivo</a>
+      </div>
+      <div style="font-size:0.82rem; color:var(--text-muted);">
+        Prototipo Tecnológico de Monitoreo &amp; Identificación
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: QR / NFC EMERGENCY CARD SIMULATION
+       ===================================================================== -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.35rem;">Lectura QR / NFC Simulada</span>
+          <h3 id="qrModalTitle">Ficha Médica de Emergencia</h3>
+        </div>
+        <button class="modal-close" id="closeQrModalBtn" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="qrModalBody" style="display:grid; gap:0.85rem;">
+        <!-- Filled dynamically based on active profile -->
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.4rem;">
+        <button class="btn btn-sos btn-sm" id="modalNotifyFamilyBtn" type="button">Notificar Escaneo a Cuidadores</button>
+        <button class="btn btn-secondary btn-sm" id="closeQrModalBtn2" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
